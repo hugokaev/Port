@@ -109,7 +109,7 @@ a {
 }
 
 .nav-link::after,
-.contact-btn::after,
+.menu-btn::after,
 .site-name::after {
   content: "";
   position: absolute;
@@ -123,8 +123,8 @@ a {
 
 .nav-link:hover::after,
 .nav-link:focus-visible::after,
-.contact-btn:hover::after,
-.contact-btn:focus-visible::after,
+.menu-btn:hover::after,
+.menu-btn:focus-visible::after,
 .site-name:hover::after,
 .site-name:focus-visible::after {
   width: 100%;
@@ -140,16 +140,32 @@ a {
   cursor: default;
 }
 
-.contact-btn {
-  position: relative;
+/* One word, where the links used to be. Held on the body rather than
+   in the bar so that the grid can draw it as the negative of whatever
+   photograph is behind it. */
+.menu-btn {
+  position: fixed;
+  top: 28px;
+  right: 40px;
+  z-index: 90;
+  padding: 0 0 3px;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  font-family: inherit;
   font-size: 12px;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--ink);
-  border-bottom: 1px solid transparent;
-  padding-bottom: 3px;
+  cursor: pointer;
   transition: color 0.3s var(--soft), border-color 0.3s var(--soft),
               opacity 0.3s var(--soft);
+}
+
+/* The links themselves stay in the markup for a crawler and for a
+   browser with no script; once there is script they live in the panel. */
+.has-menu .topnav {
+  display: none;
 }
 
 .site-name {
@@ -462,17 +478,13 @@ a {
 /* On the grid, the word is drawn as the negative of whatever is under
    it: white in difference blending, which reads as black over the white
    page and as white over a dark photograph, so it can never be lost in
-   a picture. It sits outside the bar in the markup there, because
-   blending cannot see past a stacking context and the fixed bar is one.
-   Held at the same place the bar would have put it. */
-.contact-btn--invert {
-  position: fixed;
-  top: 28px;
-  right: 40px;
-  z-index: 21;
+   a picture. It sits outside the bar in the markup, because blending
+   cannot see past a stacking context and the fixed bar is one. */
+.gallery-page .menu-btn {
   color: #fff;
   mix-blend-mode: difference;
 }
+
 
 /* The bar leaves a piece at a time rather than all at once, and in the
    order you read it.
@@ -484,7 +496,7 @@ a {
    and the other eased into it, rather than the two different curves
    this had before. */
 .topbar-left > *,
-.contact-btn {
+.menu-btn {
   transition: opacity 0.38s var(--bar-away), transform 0.38s var(--bar-away),
               filter 0.38s var(--bar-away),
               color 0.3s var(--soft), border-color 0.3s var(--soft),
@@ -495,11 +507,11 @@ a {
    flies: the bar's own links zoom the view instead, and the bar should
    go with them. */
 .is-leaving .topbar-left > *,
-.is-leaving .contact-btn,
+.is-leaving .menu-btn,
 .is-zooming-in .topbar-left > *,
-.is-zooming-in .contact-btn,
+.is-zooming-in .menu-btn,
 .is-zooming-out .topbar-left > *,
-.is-zooming-out .contact-btn {
+.is-zooming-out .menu-btn {
   opacity: 0;
   transform: translateY(-5px);
   filter: blur(4px);
@@ -509,9 +521,9 @@ a {
 .is-zooming-in .topbar-left > *:nth-child(2),
 .is-zooming-out .topbar-left > *:nth-child(2) { transition-delay: 0.06s; }
 
-.is-leaving .contact-btn,
-.is-zooming-in .contact-btn,
-.is-zooming-out .contact-btn { transition-delay: 0.12s; }
+.is-leaving .menu-btn,
+.is-zooming-in .menu-btn,
+.is-zooming-out .menu-btn { transition-delay: 0.12s; }
 
 /* And arrives the same way round, under whatever the page itself is
    doing. Backwards rather than both, so the transition above can still
@@ -524,16 +536,16 @@ a {
 /* Longer coming in than going out, and on a curve that arrives almost
    standing still, so the words seem to settle rather than stop. */
 .topbar-left > *,
-.contact-btn {
+.menu-btn {
   animation: bar-in 0.78s var(--bar-back) backwards;
 }
 
 .topbar-left > *:nth-child(2) { animation-delay: 0.09s; }
-.contact-btn { animation-delay: 0.18s; }
+.menu-btn { animation-delay: 0.18s; }
 
 @media (prefers-reduced-motion: reduce) {
   .topbar-left > *,
-  .contact-btn {
+  .menu-btn {
     animation: none;
   }
 }
@@ -642,6 +654,180 @@ a {
 @media (prefers-reduced-motion: reduce) {
   .cursor-ring i {
     transition: opacity 0.24s var(--soft);
+  }
+}
+
+/* ---------- the menu ---------- */
+/* A sheet of the page's own white, wiped down from under the bar, with
+   the pages set as large as they will go. Wiped rather than faded: a
+   fade leaves the photographs showing through it half way, and the
+   point of the panel is to clear them away. */
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(104px, 15vh, 180px) clamp(24px, 5.5vw, 96px) clamp(36px, 6vh, 72px);
+  background: #fff;
+  clip-path: inset(0 0 100% 0);
+  pointer-events: none;
+  transition: clip-path 0.56s var(--bar-away);
+}
+
+.menu-open .menu {
+  clip-path: inset(0 0 0 0);
+  pointer-events: auto;
+  transition: clip-path 0.62s var(--bar-back);
+}
+
+.menu-sheet {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.menu-list {
+  display: block;
+}
+
+/* Each page on its own line, numbered down the side like a contents
+   page, and set at the size of the name on the contact page. */
+.menu-row {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(14px, 1.8vw, 28px);
+  padding: clamp(4px, 0.6vw, 10px) 0;
+  color: inherit;
+  text-decoration: none;
+  /* Each one arrives a beat after the last, out of focus and a little
+     low, on the curve the rest of the site settles on. */
+  opacity: 0;
+  transform: translateY(16px);
+  filter: blur(5px);
+  transition: opacity 0.44s var(--bar-away), transform 0.5s var(--bar-away),
+              filter 0.44s var(--bar-away);
+}
+
+.menu-open .menu-row {
+  opacity: 1;
+  transform: none;
+  filter: blur(0);
+  transition: opacity 0.6s var(--bar-back), transform 0.72s var(--bar-back),
+              filter 0.6s var(--bar-back);
+}
+
+.menu-open .menu-row:nth-child(1) { transition-delay: 0.16s; }
+.menu-open .menu-row:nth-child(2) { transition-delay: 0.23s; }
+.menu-open .menu-row:nth-child(3) { transition-delay: 0.3s; }
+.menu-open .menu-foot { transition-delay: 0.38s; }
+
+.menu-num {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--faint);
+  transition: color 0.4s var(--soft);
+}
+
+/* inline-block so the box hugs the glyphs — the pink copy below
+   measures itself against this width. */
+.menu-word {
+  display: inline-block;
+  position: relative;
+  font-size: clamp(42px, 8.5vw, 116px);
+  line-height: 1;
+  letter-spacing: -0.045em;
+  transition: transform 0.55s var(--settle);
+}
+
+.menu-word::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  color: var(--accent);
+  transition: width 0.6s var(--settle);
+}
+
+a.menu-row:hover .menu-word::after,
+a.menu-row:focus-visible .menu-word::after { width: 100%; }
+
+a.menu-row:hover .menu-word,
+a.menu-row:focus-visible .menu-word { transform: translateX(clamp(10px, 1.6vw, 26px)); }
+
+a.menu-row:hover .menu-num,
+a.menu-row:focus-visible .menu-num { color: var(--accent); }
+
+/* The page you are already on is named, not offered. */
+.menu-row.is-here .menu-word { color: var(--muted); }
+.menu-row.is-here .menu-num::after {
+  content: " \2014 here";
+  letter-spacing: 0.1em;
+}
+
+.menu-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(16px, 2.4vw, 40px);
+  margin-top: clamp(32px, 5vh, 64px);
+  padding-top: clamp(16px, 2vw, 26px);
+  border-top: 1px solid var(--border);
+  font-size: clamp(13px, 1.15vw, 15px);
+  letter-spacing: 0.015em;
+  opacity: 0;
+  transform: translateY(12px);
+  filter: blur(4px);
+  transition: opacity 0.44s var(--bar-away), transform 0.5s var(--bar-away),
+              filter 0.44s var(--bar-away);
+}
+
+.menu-open .menu-foot {
+  opacity: 1;
+  transform: none;
+  filter: blur(0);
+  transition: opacity 0.6s var(--bar-back), transform 0.72s var(--bar-back),
+              filter 0.6s var(--bar-back);
+}
+
+.menu-foot a {
+  position: relative;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.3s var(--soft);
+}
+
+.menu-foot a:hover,
+.menu-foot a:focus-visible { color: var(--ink); }
+
+/* Nothing behind it should move while it is open. */
+.menu-open,
+.menu-open body {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu,
+  .menu-open .menu {
+    transition: opacity 0.2s linear;
+    clip-path: none;
+    opacity: 0;
+  }
+
+  .menu-open .menu { opacity: 1; }
+
+  .menu-row,
+  .menu-foot,
+  .menu-open .menu-row,
+  .menu-open .menu-foot {
+    transition: none;
+    transform: none;
+    filter: none;
+    opacity: 1;
   }
 }
 
@@ -959,6 +1145,162 @@ a {
   }
 }
 
+/* ---------- about page ---------- */
+/* The same masthead as the contact page, so the two read as one pair:
+   the name as large as the width will take, his own words on the left
+   under it, and the facts set as a short index on the right. */
+
+.about-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: clamp(104px, 15vh, 180px) clamp(24px, 5.5vw, 96px) clamp(52px, 9vh, 104px);
+}
+
+.about-sheet {
+  width: 100%;
+  max-width: 1240px;
+}
+
+.about-eyebrow {
+  margin: 0 0 clamp(14px, 1.6vw, 22px);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.about-name {
+  margin: 0;
+  font-size: clamp(50px, 10.5vw, 148px);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 6fr 5fr;
+  column-gap: clamp(32px, 5vw, 90px);
+  row-gap: clamp(30px, 4vw, 48px);
+  margin-top: clamp(40px, 4.6vw, 70px);
+  max-width: 1080px;
+}
+
+/* A reading measure, not a column width: the line length is what makes
+   a paragraph readable, whatever the window is doing. */
+.about-lead {
+  margin: 0;
+  max-width: 34em;
+  font-size: clamp(17px, 1.9vw, 25px);
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.about-lead + .about-lead {
+  margin-top: 1em;
+}
+
+.about-fact {
+  display: block;
+  padding: 13px 0 0;
+  border-top: 1px solid var(--border);
+}
+
+.about-fact + .about-fact {
+  margin-top: clamp(18px, 2vw, 26px);
+}
+
+.about-kind {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.about-line {
+  display: block;
+  margin-top: 7px;
+  font-size: clamp(15px, 1.5vw, 19px);
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.about-line--link {
+  position: relative;
+  display: inline-block;
+}
+
+.about-line--link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  height: 1px;
+  width: 0;
+  background: var(--accent);
+  transition: width 0.45s var(--settle);
+}
+
+.about-line--link:hover::after,
+.about-line--link:focus-visible::after { width: 100%; }
+
+.about-line--link:hover,
+.about-line--link:focus-visible { color: var(--accent); }
+
+.about-note {
+  display: block;
+  margin-top: 4px;
+  font-size: clamp(13px, 1.15vw, 15px);
+  line-height: 1.4;
+  letter-spacing: 0.015em;
+  color: var(--muted);
+}
+
+.about-note a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid var(--border);
+  transition: color 0.3s var(--soft), border-color 0.3s var(--soft);
+}
+
+.about-note a:hover,
+.about-note a:focus-visible {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Settles in the way the contact page does. */
+.about-eyebrow,
+.about-name,
+.about-words,
+.about-facts {
+  animation: contact-rise 0.62s var(--settle) both;
+}
+
+.about-name { animation-delay: 0.05s; }
+.about-words { animation-delay: 0.12s; }
+.about-facts { animation-delay: 0.2s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .about-eyebrow,
+  .about-name,
+  .about-words,
+  .about-facts {
+    animation: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ---------- responsive ---------- */
 
 @media (max-width: 640px) {
@@ -994,8 +1336,7 @@ a {
     font-size: 10px;
   }
 
-  .contact-btn {
-    position: absolute;
+  .menu-btn {
     right: 20px;
     top: 16px;
     font-size: 11px;

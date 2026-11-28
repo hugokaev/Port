@@ -91,6 +91,144 @@ PHOTOS.sort((a, b) => {
   return val(b.src) - val(a.src);
 });
 
+// The pages, behind one word. The bar keeps real links in the markup so
+// that a crawler and a browser without script both see them; this turns
+// them into a panel the moment there is script to open it with, by
+// cloning the very same links — so the menu can never list a page the
+// bar does not, or point somewhere the bar does not.
+(function () {
+  const nav = document.querySelector(".topbar .topnav");
+  if (!nav) return;
+
+  const root = document.documentElement;
+  root.classList.add("has-menu");          // the stylesheet takes it from here
+
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "menu-btn";
+  button.setAttribute("aria-expanded", "false");
+  button.setAttribute("aria-controls", "menuPanel");
+  button.setAttribute("aria-label", "Open the menu");
+  const word = document.createElement("span");
+  word.textContent = "Menu";
+  button.appendChild(word);
+  // On the body rather than in the bar: the grid draws this word as the
+  // negative of the photograph behind it, and blending cannot see past
+  // the fixed bar's stacking context.
+  document.body.appendChild(button);
+
+  const panel = document.createElement("div");
+  panel.className = "menu";
+  panel.id = "menuPanel";
+  panel.hidden = true;
+
+  const sheet = document.createElement("div");
+  sheet.className = "menu-sheet";
+
+  const list = document.createElement("nav");
+  list.className = "menu-list";
+  list.setAttribute("aria-label", "Pages");
+
+  Array.from(nav.children).forEach((item, i) => {
+    const here = item.classList.contains("is-active");
+    const row = document.createElement(here ? "span" : "a");
+    row.className = "menu-row" + (here ? " is-here" : "");
+    if (here) {
+      row.setAttribute("aria-current", "page");
+    } else {
+      row.href = item.getAttribute("href");
+      for (const attr of ["data-zoom-to", "data-zoom"]) {
+        if (item.hasAttribute(attr)) row.setAttribute(attr, item.getAttribute(attr));
+      }
+    }
+
+    const number = document.createElement("span");
+    number.className = "menu-num";
+    number.setAttribute("aria-hidden", "true");
+    number.textContent = "0" + (i + 1);
+
+    const label = document.createElement("span");
+    label.className = "menu-word";
+    label.textContent = item.textContent.trim();
+    label.dataset.text = label.textContent;   // the pink copy that wipes across
+
+    row.append(number, label);
+    list.appendChild(row);
+  });
+
+  const foot = document.createElement("div");
+  foot.className = "menu-foot";
+  const mail = document.createElement("a");
+  mail.href = "mailto:mina@hugokae.com";
+  mail.textContent = "mina@hugokae.com";
+  const social = document.createElement("a");
+  social.href = "https://instagram.com/hugokae_";
+  social.target = "_blank";
+  social.rel = "noopener noreferrer";
+  social.textContent = "@hugokae_";
+  foot.append(mail, social);
+
+  sheet.append(list, foot);
+  panel.appendChild(sheet);
+  document.body.appendChild(panel);
+
+  const main = document.querySelector("main");
+  let open = false, hiding = 0;
+
+  function show() {
+    if (open) return;
+    open = true;
+    clearTimeout(hiding);
+    panel.hidden = false;
+    panel.getBoundingClientRect();         // commit the closed state first
+    root.classList.add("menu-open");
+    button.setAttribute("aria-expanded", "true");
+    button.setAttribute("aria-label", "Close the menu");
+    word.textContent = "Close";
+    // Nothing behind the panel should be reachable by tab or by reader.
+    if (main && "inert" in main) main.inert = true;
+    const first = list.querySelector("a");
+    if (first) first.focus({ preventScroll: true });
+  }
+
+  function hide(now) {
+    if (!open) return;
+    open = false;
+    root.classList.remove("menu-open");
+    button.setAttribute("aria-expanded", "false");
+    button.setAttribute("aria-label", "Open the menu");
+    word.textContent = "Menu";
+    if (main && "inert" in main) main.inert = false;
+    clearTimeout(hiding);
+    // Left in the document until it has finished wiping away, so the
+    // closing is seen rather than cut.
+    hiding = setTimeout(() => { panel.hidden = true; }, now ? 0 : 520);
+  }
+
+  button.addEventListener("click", () => (open ? hide() : show()));
+
+  // A link closes it at once, so the page transition underneath is the
+  // thing you watch rather than the panel going.
+  list.addEventListener("click", (e) => {
+    if (e.target.closest("a")) hide(true);
+  });
+  foot.addEventListener("click", (e) => {
+    if (e.target.closest("a")) hide(true);
+  });
+
+  // Anywhere else on the sheet closes it.
+  panel.addEventListener("click", (e) => {
+    if (!e.target.closest("a, .menu-foot")) hide();
+  });
+
+  addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && open) {
+      hide();
+      button.focus({ preventScroll: true });
+    }
+  });
+})();
+
 (function () {
   const yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
@@ -563,4 +701,12 @@ PHOTOS.sort((a, b) => {
     span.textContent = ch;
     name.appendChild(span);
   }
+})();
+
+// How many photographs there are, said on the about page by counting
+// them rather than by someone remembering to update a number.
+(function () {
+  const el = document.getElementById("aboutCount");
+  if (!el || typeof PHOTOS === "undefined") return;
+  el.textContent = PHOTOS.length + " photographs";
 })();

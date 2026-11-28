@@ -26,14 +26,18 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="../favicon.png">
-<link rel="stylesheet" href="../style.css?v=70">
+<link rel="stylesheet" href="../style.css?v=71">
 </head>
 <body>
 
 <header class="topbar">
   <div class="topbar-left">
-    <a href="/" class="site-name home-btn">Hugo Kae</a>
-    <a href="/gallery/" class="nav-link" data-zoom-to="/gallery/">Gallery</a>
+    <a href="/" class="site-name" data-zoom-to="/" data-zoom="in">Hugo Kae</a>
+    <nav class="topnav" aria-label="Pages">
+      <a href="/gallery/" class="nav-link" data-zoom-to="/gallery/">Gallery</a>
+      <a href="/about/" class="nav-link" data-zoom-to="/about/">About</a>
+      <span class="nav-link is-active" aria-current="page">Contact</span>
+    </nav>
   </div>
 </header>
 
@@ -94,6 +98,6 @@
 </main>
 
 
-<script src="../script.js?v=48"></script>
+<script src="../script.js?v=49"></script>
 </body>
 </html>
