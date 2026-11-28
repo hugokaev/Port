@@ -38,7 +38,7 @@ VALUE = re.compile(r"Value\((\d+)\)(.+)\.webp$")
 SOURCES = {".png", ".jpg", ".jpeg", ".webp", ".tif", ".tiff", ".bmp", ".gif"}
 
 WEB_MAX, WEB_Q = 2400, 82
-THUMB_MAX, THUMB_Q = 650, 76
+THUMB_MAX, THUMB_Q = 1000, 74   # the sheet draws them ~440px wide
 MASTER_Q = 90
 
 

@@ -405,22 +405,29 @@ PHOTOS.sort((a, b) => {
   // the grid's own markup so the cell size and origin come from the
   // stylesheet rather than being restated here.
   function gridLanding() {
+    // Measured from a hidden copy of the gallery's own markup, so the
+    // tile this lands on is the size the stylesheet will actually draw
+    // at this width, rather than a number repeated over here.
     const host = document.createElement("div");
     host.style.cssText =
       "position:fixed;inset:0;display:flex;flex-direction:column;" +
       "visibility:hidden;pointer-events:none;z-index:-1";
-    host.innerHTML = '<main class="watch"><div class="watch-canvas"></div></main>';
+    const ratio = PHOTOS[index].ar || 0.75;
+    const wide = ratio > 1.05 ? " tile--wide" : "";
+    host.innerHTML =
+      '<main class="photos"><a class="tile' + wide + '"></a></main>';
     document.body.appendChild(host);
-    const cell = parseFloat(
-      getComputedStyle(host.querySelector(".watch")).getPropertyValue("--watch-cell")
-    ) || 160;
-    const origin = host.querySelector(".watch-canvas").getBoundingClientRect();
+    const tile = host.querySelector(".tile").getBoundingClientRect();
     host.remove();
 
-    const ratio = PHOTOS[index].ar || 0.75;
-    const w = ratio >= 1 ? cell : Math.round(cell * ratio);
-    const h = ratio >= 1 ? Math.round(cell / ratio) : cell;
-    return { left: origin.left - w / 2, top: origin.top - h / 2, width: w, height: h };
+    // The gallery scrolls this photograph to the middle of the window,
+    // so that is where it is flying to.
+    return {
+      left: Math.round((innerWidth - tile.width) / 2),
+      top: Math.round((innerHeight - tile.height) / 2),
+      width: tile.width,
+      height: tile.height,
+    };
   }
 
   let flying = false;
@@ -516,10 +523,10 @@ PHOTOS.sort((a, b) => {
 (function () {
   if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
 
-  // The grid's frame is dragged rather than clicked, so it is not in
-  // here; the photos inside it are buttons and are.
+  // The sheet's photographs are links now rather than buttons on a
+  // dragged field, so the first selector already catches them.
   const CLICKABLE = 'a, button, [role="button"], input, textarea, select, summary, ' +
-                    '.watch-cell, #galleryImage';
+                    '#galleryImage';
   const root = document.documentElement;
   const slow = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const EASE = slow ? 1 : 0.3;

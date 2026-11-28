@@ -398,76 +398,44 @@ a {
   opacity: 1;
 }
 
-/* ---------- gallery (honeycomb) page ---------- */
+/* ---------- gallery page ---------- */
+/* A contact sheet: every photograph, in the order they are meant to be
+   seen, three to a row. It was an endless field you dragged through,
+   with the sheet warping under the cursor; this is the work and nothing
+   else. */
 
-.watch {
-  /* Read by both pages: the grid lays cells out at this size, and the
-     photo page needs it to know where a photo shrinks back to. */
-  --watch-cell: 260px;
-  /* Shallow enough that the lift reads as depth rather than as a photo
-     flying off the page. */
-  perspective: 1100px;
+.photos {
   flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-content: start;
+  gap: clamp(12px, 1.5vw, 24px);
+  width: 100%;
+  max-width: 1560px;
+  margin: 0 auto;
+  padding: clamp(96px, 13vh, 156px) clamp(16px, 3vw, 48px) clamp(48px, 8vh, 96px);
+}
+
+/* Fifty-four of the fifty-seven are upright and nearly all the same
+   shape, so one shape for all of them costs a few per cent off the
+   edges and buys a sheet that lines up exactly. */
+.tile {
+  display: block;
   position: relative;
+  aspect-ratio: 3 / 4;
   overflow: hidden;
-  touch-action: none;
-  cursor: grab;
-  min-height: 0;
+  background: #f2f2f2;        /* holds the place while the thumbnail loads */
+  text-decoration: none;
 }
 
-.watch:active {
-  cursor: grabbing;
+/* The three landscape photographs take two columns instead, which is
+   the same height as an upright one and does not cut them in half. */
+.tile--wide {
+  grid-column: span 2;
+  aspect-ratio: 1.55 / 1;
 }
 
-/* Transform and opacity are written every frame by gallery.js — the
-   entrance scale, the pan and the zoom all compose into one transform,
-   so nothing here may set them or it would be overwritten anyway. */
-.watch-canvas {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 0;
-  height: 0;
-  /* The cells are grandchildren, so the perspective on .watch only
-     reaches them if the canvas keeps its children in 3D rather than
-     flattening them into its own plane. */
-  transform-style: preserve-3d;
-}
-
-/* The exception: on the way out the frame loop stops, so the last
-   transform written can simply be transitioned to. */
-.watch-canvas.is-zooming {
-  transition: transform 0.5s var(--leave),
-              opacity 0.5s var(--leave);
-}
-
-.watch-cell {
-  position: absolute;
-  padding: 0;
-  border: none;
-  overflow: hidden;
-  background: none;
-  cursor: pointer;
-  will-change: transform;
-  /* The warp maps this box onto four moved corners, so the matrix is
-     written from the top-left rather than the middle. */
-  transform-origin: 0 0;
-  /* Only the shadow. The warp and the blur are written fresh every frame
-     by gallery.js, and transitioning a property that is rewritten that
-     often means every cell restarts an animation on every frame the grid
-     moves — which is what made panning stutter. The settling they used
-     to give is now done once, on the cursor, in script. */
-  transition: box-shadow 0.26s var(--soft);
-}
-
-/* The one photo the cursor is on. Named by gallery.js rather than left
-   to :hover, so the cue lands on the same cell the lift is centred on
-   even while the grid is drifting under the pointer. */
-.watch-cell.is-peak {
-  box-shadow: 0 18px 44px -12px rgba(0, 0, 0, 0.45);
-}
-
-.watch-cell img {
+.tile img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -475,11 +443,70 @@ a {
   user-select: none;
 }
 
-/* On the grid, the word is drawn as the negative of whatever is under
-   it: white in difference blending, which reads as black over the white
-   page and as white over a dark photograph, so it can never be lost in
-   a picture. It sits outside the bar in the markup, because blending
-   cannot see past a stacking context and the fixed bar is one. */
+/* The photograph itself is left alone on hover — no crop, no zoom, no
+   dimming of its neighbours. A hairline draws along the foot of the one
+   you are pointing at, in the same pink that redraws the rules on the
+   contact page. */
+.tile::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 0;
+  background: var(--accent);
+  transition: width 0.45s var(--settle);
+}
+
+.tile:hover::after,
+.tile:focus-visible::after {
+  width: 100%;
+}
+
+/* Each one fades up as it comes into view rather than the whole sheet
+   arriving at once. Added by script only where it can be observed, so
+   nothing is ever left invisible if that never happens. */
+.tile.is-out {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.tile.is-in {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.7s var(--settle), transform 0.8s var(--settle);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile.is-out,
+  .tile.is-in {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+@media (max-width: 1023px) {
+  .photos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .tile--wide {
+    aspect-ratio: 3 / 2;
+  }
+}
+
+@media (max-width: 639px) {
+  .photos {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .tile--wide {
+    grid-column: span 1;
+  }
+}
+
 .gallery-page .menu-btn {
   color: #fff;
   mix-blend-mode: difference;
@@ -553,7 +580,7 @@ a {
 /* Whichever view you are leaving clears while the chosen photo travels
    on top of it. The photo itself is hidden outright rather than faded,
    so it does not ghost behind the copy in flight. */
-.is-leaving .watch,
+.is-leaving .photos,
 .is-leaving .gallery {
   opacity: 0;
   /* Slow enough to let the grid's push outwards be seen behind the photo
@@ -580,7 +607,7 @@ a {
   transition: none;
 }
 
-/* Arriving from the honeycomb: the photo settles back out of the push. */
+/* Arriving from the sheet: the photo settles back out of the push. */
 .from-gallery .gallery-figure img {
   animation: zoom-settle 0.55s var(--settle);
 }
@@ -602,7 +629,7 @@ a {
 }
 
 /* Leaving the grid for one photo is the opposite: push in. */
-.is-zooming-in .watch {
+.is-zooming-in .photos {
   transform: scale(1.4);
   opacity: 0;
   transition: transform 0.4s var(--leave),
@@ -1316,16 +1343,6 @@ a.menu-row:focus-visible .menu-num { color: var(--accent); }
     left: 20px;
     top: 16px;
     gap: 14px;
-  }
-
-  .watch {
-    --watch-cell: 168px;
-  }
-
-  /* Sit a little above centre on a tall screen, which otherwise leaves
-     the cluster looking low under the header. */
-  .watch-canvas {
-    top: 44%;
   }
 
   .site-name {
