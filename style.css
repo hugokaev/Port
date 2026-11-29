@@ -1225,8 +1225,39 @@ a.menu-row:focus-visible .menu-num { color: var(--accent); }
   color: var(--ink);
 }
 
-.about-lead + .about-lead {
-  margin-top: 1em;
+/* The paragraph under the lead, set smaller so the first line carries
+   and this one explains. */
+.about-body {
+  margin: clamp(18px, 2vw, 28px) 0 0;
+  max-width: 38em;
+  font-size: clamp(15px, 1.35vw, 18px);
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* The three words he works across answer the cursor, in the pink the
+   rest of the site uses for anything you can point at. Not links —
+   just the one place on the page that plays back. */
+.about-tag {
+  display: inline-block;
+  position: relative;
+  color: var(--ink);
+}
+
+.about-tag::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  color: var(--accent);
+  transition: width 0.42s var(--settle);
+}
+
+.about-tag:hover::after {
+  width: 100%;
 }
 
 .about-fact {
