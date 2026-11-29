@@ -1181,7 +1181,10 @@ a.menu-row:focus-visible .menu-num { color: var(--accent); }
   flex: 1;
   display: flex;
   align-items: center;
-  padding: clamp(104px, 15vh, 180px) clamp(24px, 5.5vw, 96px) clamp(52px, 9vh, 104px);
+  /* Tighter above and below than the contact page, which carries less:
+     this one fits a laptop screen without a scroll, and was seven
+     pixels over before the trim. */
+  padding: clamp(96px, 13vh, 170px) clamp(24px, 5.5vw, 96px) clamp(48px, 7vh, 88px);
 }
 
 .about-sheet {
@@ -1214,30 +1217,37 @@ a.menu-row:focus-visible .menu-num { color: var(--accent); }
   max-width: 1080px;
 }
 
-/* A reading measure, not a column width: the line length is what makes
-   a paragraph readable, whatever the window is doing. */
 .about-lead {
-  margin: 0;
-  max-width: 34em;
-  font-size: clamp(17px, 1.9vw, 25px);
-  line-height: 1.45;
-  letter-spacing: -0.01em;
+  margin: clamp(14px, 1.6vw, 20px) 0 0;
+  font-size: clamp(15px, 1.5vw, 19px);
+  line-height: 1.3;
+  letter-spacing: 0.005em;
+  color: var(--muted);
+}
+
+/* The three disciplines, given the second-largest voice on the page.
+   Three words, three full stops, and the only thing here that answers
+   the cursor. */
+.about-tags {
+  margin: clamp(18px, 2.4vw, 34px) 0 0;
+  font-size: clamp(27px, 4vw, 54px);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
   color: var(--ink);
 }
 
 /* The paragraph under the lead, set smaller so the first line carries
    and this one explains. */
 .about-body {
-  margin: clamp(18px, 2vw, 28px) 0 0;
+  margin: 0;
   max-width: 38em;
   font-size: clamp(15px, 1.35vw, 18px);
   line-height: 1.6;
   color: var(--muted);
 }
 
-/* The three words he works across answer the cursor, in the pink the
-   rest of the site uses for anything you can point at. Not links —
-   just the one place on the page that plays back. */
+/* Not links, and they do not pretend to be: just the one place on the
+   page that plays back when you look at it. */
 .about-tag {
   display: inline-block;
   position: relative;
@@ -1332,21 +1342,102 @@ a.menu-row:focus-visible .menu-num { color: var(--accent); }
   border-color: var(--accent);
 }
 
+/* The way out of the page. One filled block for the thing most readers
+   are here to do, and the work beside it in plain type, because an art
+   director wants the pictures before the address. */
+.about-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(16px, 2vw, 30px);
+  margin-top: clamp(26px, 3vw, 40px);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 15px 28px 13px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 0.35s var(--soft), color 0.35s var(--soft);
+}
+
+.btn:hover,
+.btn:focus-visible {
+  background: var(--accent);
+}
+
+/* The quieter one carries no box: the same drawn underline the bar's
+   links use, so the page has one idea of what a link looks like. */
+.btn--quiet {
+  position: relative;
+  padding: 15px 0 13px;
+  background: none;
+  color: var(--ink);
+}
+
+.btn--quiet::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 10px;
+  height: 1px;
+  width: 0;
+  background: currentColor;
+  transition: width 0.4s var(--settle);
+}
+
+.btn--quiet:hover,
+.btn--quiet:focus-visible {
+  background: none;
+  color: var(--accent);
+}
+
+.btn--quiet:hover::after,
+.btn--quiet:focus-visible::after {
+  width: 100%;
+}
+
+/* The address is a link where it sits, so it can be taken without
+   going anywhere. */
+.about-note--link {
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border);
+  transition: color 0.3s var(--soft), border-color 0.3s var(--soft);
+}
+
+.about-note--link:hover,
+.about-note--link:focus-visible {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
 /* Settles in the way the contact page does. */
 .about-eyebrow,
 .about-name,
+.about-lead,
+.about-tags,
 .about-words,
 .about-facts {
   animation: contact-rise 0.62s var(--settle) both;
 }
 
 .about-name { animation-delay: 0.05s; }
-.about-words { animation-delay: 0.12s; }
-.about-facts { animation-delay: 0.2s; }
+.about-lead { animation-delay: 0.1s; }
+.about-tags { animation-delay: 0.16s; }
+.about-words { animation-delay: 0.24s; }
+.about-facts { animation-delay: 0.32s; }
 
 @media (prefers-reduced-motion: reduce) {
   .about-eyebrow,
   .about-name,
+  .about-lead,
+  .about-tags,
   .about-words,
   .about-facts {
     animation: none;

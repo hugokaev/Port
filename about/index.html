@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="../favicon.png">
-<link rel="stylesheet" href="../style.css?v=73">
+<link rel="stylesheet" href="../style.css?v=75">
 </head>
 <body class="about-page">
 
@@ -46,16 +46,26 @@
 
     <p class="about-eyebrow">About</p>
     <h1 class="about-name">Hugo Kae</h1>
+    <p class="about-lead">A photographer in London.</p>
+
+    <!-- The three he works across, given their own line and their own
+         size. Point at one and it fills with the site's pink: the one
+         place on the page that plays back. -->
+    <p class="about-tags">
+      <span class="about-tag" data-text="Music">Music</span>.
+      <span class="about-tag" data-text="Portraits">Portraits</span>.
+      <span class="about-tag" data-text="Fashion">Fashion</span>.
+    </p>
 
     <div class="about-grid">
 
       <div class="about-words">
-        <p class="about-lead">A photographer in London &mdash;
-          <span class="about-tag" data-text="music">music</span>,
-          <span class="about-tag" data-text="portraits">portraits</span>,
-          <span class="about-tag" data-text="fashion">fashion</span>.</p>
-
         <p class="about-body">He shoots musicians in the studio, backstage and on stage. The portraits come out of the fashion work: an eye for silhouette, and for the way an artist carries themselves. At shows and festivals, the quiet moments around a performance interest him as much as the set.</p>
+
+        <div class="about-actions">
+          <a class="btn" href="/contact/" data-zoom-to="/contact/">Get in touch</a>
+          <a class="btn btn--quiet" href="/gallery/" data-zoom-to="/gallery/">See the work</a>
+        </div>
       </div>
 
       <div class="about-facts">
@@ -68,15 +78,16 @@
         <div class="about-fact">
           <span class="about-kind">representation</span>
           <span class="about-line">Mina Voss</span>
-          <span class="about-note">Bookings and enquiries &mdash; <a href="mailto:mina@hugokae.com">mina@hugokae.com</a></span>
+          <!-- Kept on the page as well as behind the button: an art
+               director who already knows what they want should not have
+               to load another page to find the address. -->
+          <a class="about-note about-note--link" href="mailto:mina@hugokae.com">mina@hugokae.com</a>
         </div>
 
         <div class="about-fact">
-          <span class="about-kind">the work</span>
-          <!-- The count is filled in by script.js from the photo list,
-               so it cannot fall out of step with the gallery. -->
-          <a class="about-line about-line--link" href="/gallery/" data-zoom-to="/gallery/"><span id="aboutCount">Every photograph</span> in the gallery</a>
-          <span class="about-note">Fashion, portrait and editorial</span>
+          <span class="about-kind">work</span>
+          <span class="about-line">Studio, stage and backstage</span>
+          <span class="about-note">Office hours Monday to Saturday, 10am to 6pm</span>
         </div>
       </div>
 
