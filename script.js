@@ -26,9 +26,9 @@
 // "src" must point to an image in the images/ folder.
 // "title" contains the caption (filename after Value(number))
 const PHOTOS = [
+  { src: "images/web/Value(61)Chasing,2026.webp?v=d1ef5f07", title: "Chasing,2026", ar: 0.6667 },
+  { src: "images/web/Value(60)Freddie Taylor for Chatchai Chaitrakulthong, 2026.webp?v=815f4cfd", title: "Freddie Taylor for Chatchai Chaitrakulthong, 2026", ar: 0.7505 },
   { src: "images/web/Value(59)Revamp Magazine Cover.webp?v=c2f39468", title: "Revamp Magazine Cover", ar: 0.7500 },
-  { src: "images/web/Value(58)Chasing,2026.webp?v=d1ef5f07", title: "Chasing,2026", ar: 0.6667 },
-  { src: "images/web/Value(57)Freddie Taylor for Chatchai Chaitrakulthong, 2026.webp?v=815f4cfd", title: "Freddie Taylor for Chatchai Chaitrakulthong, 2026", ar: 0.7505 },
   { src: "images/web/Value(56)Chasing, 2026.webp?v=71b53fd5", title: "Chasing, 2026", ar: 0.7325 },
   { src: "images/web/Value(55)Boko Yout at the Scala.webp?v=cab12643", title: "Boko Yout at the Scala", ar: 0.6668 },
   { src: "images/web/Value(54)Audio, Fijolla, 2026.webp?v=732a716b", title: "Audio, Fijolla, 2026", ar: 0.7500 },
