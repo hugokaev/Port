@@ -109,9 +109,12 @@ PHOTOS.sort((a, b) => {
   button.className = "menu-btn";
   button.setAttribute("aria-expanded", "false");
   button.setAttribute("aria-controls", "menuPanel");
-  button.setAttribute("aria-label", "Open the menu");
+  // No aria-label: the word in the button is the name, and aria-expanded
+  // says whether it is open. A label that read "Open the menu" over a
+  // button that says More would leave anyone driving by voice asking
+  // for something the page does not admit to being called.
   const word = document.createElement("span");
-  word.textContent = "Menu";
+  word.textContent = "More";
   button.appendChild(word);
   // On the body rather than in the bar: the grid draws this word as the
   // negative of the photograph behind it, and blending cannot see past
@@ -184,7 +187,6 @@ PHOTOS.sort((a, b) => {
     panel.getBoundingClientRect();         // commit the closed state first
     root.classList.add("menu-open");
     button.setAttribute("aria-expanded", "true");
-    button.setAttribute("aria-label", "Close the menu");
     word.textContent = "Close";
     // Nothing behind the panel should be reachable by tab or by reader.
     if (main && "inert" in main) main.inert = true;
@@ -197,8 +199,7 @@ PHOTOS.sort((a, b) => {
     open = false;
     root.classList.remove("menu-open");
     button.setAttribute("aria-expanded", "false");
-    button.setAttribute("aria-label", "Open the menu");
-    word.textContent = "Menu";
+    word.textContent = "More";
     if (main && "inert" in main) main.inert = false;
     clearTimeout(hiding);
     // Left in the document until it has finished wiping away, so the
