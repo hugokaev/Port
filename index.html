@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="favicon.png">
-<link rel="stylesheet" href="style.css?v=77">
+<link rel="stylesheet" href="style.css?v=78">
 </head>
 <body>
 
@@ -60,6 +60,13 @@
   <button class="nav-arrow nav-next" id="nextBtn" aria-label="Next image">&#8250;</button>
 </main>
 
+<nav class="filters" aria-label="Filter photographs">
+  <button type="button" class="filter is-on" data-cat="all" aria-pressed="true">All</button>
+  <button type="button" class="filter" data-cat="fashion" aria-pressed="false">Fashion</button>
+  <button type="button" class="filter" data-cat="music" aria-pressed="false">Music</button>
+  <button type="button" class="filter" data-cat="landscape" aria-pressed="false">Landscape</button>
+</nav>
+
 <!-- Mobile only, once per visit: the tap targets are invisible, so the
      gesture has to be taught rather than discovered. -->
 <div class="tap-hint" id="tapHint" aria-hidden="true">tap either side to browse</div>
@@ -68,6 +75,6 @@
 <div class="tap-edge" id="tapEdge" aria-hidden="true"></div>
 
 
-<script src="script.js?v=53"></script>
+<script src="script.js?v=54"></script>
 </body>
 </html>

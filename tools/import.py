@@ -17,6 +17,7 @@ Needs Pillow with WebP support.
 """
 
 import argparse
+import json
 import hashlib
 import os
 import re
@@ -33,6 +34,22 @@ UPLOAD = os.path.join(MASTERS, "upload")
 WEB = os.path.join(MASTERS, "web")
 THUMB = os.path.join(MASTERS, "thumb")
 SCRIPT = os.path.join(ROOT, "script.js")
+# Which filter each photo belongs to (fashion, music, landscape), keyed by
+# its Value(n) filename. Photos missing from it show only under All.
+CATEGORIES = os.path.join(ROOT, "tools", "categories.json")
+
+
+def load_categories():
+    try:
+        return json.load(open(CATEGORIES))
+    except FileNotFoundError:
+        return {}
+
+
+def save_categories(cats):
+    with open(CATEGORIES, "w") as fh:
+        json.dump(dict(sorted(cats.items())), fh, indent=2)
+        fh.write("\n")
 
 VALUE = re.compile(r"Value\((\d+)\)(.+)\.webp$")
 SOURCES = {".png", ".jpg", ".jpeg", ".webp", ".tif", ".tiff", ".bmp", ".gif"}
@@ -130,6 +147,7 @@ def write_sizes(src_img, name):
 
 def regenerate_photo_list():
     lines = ["const PHOTOS = ["]
+    cats = load_categories()
     for value, name, caption in masters():
         path = os.path.join(WEB, name)
         w, h = Image.open(path).size
@@ -138,9 +156,10 @@ def regenerate_photo_list():
         # go on serving the old one from cache.
         with open(path, "rb") as fh:
             tag = hashlib.md5(fh.read()).hexdigest()[:8]
+        cat = ', cat: "%s"' % cats[name] if name in cats else ""
         lines.append(
-            '  { src: "images/web/%s?v=%s", title: "%s", ar: %.4f },'
-            % (name, tag, caption, w / h)
+            '  { src: "images/web/%s?v=%s", title: "%s", ar: %.4f%s },'
+            % (name, tag, caption, w / h, cat)
         )
     lines.append("];")
 

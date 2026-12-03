@@ -1521,3 +1521,19 @@ a.menu-row:focus-visible .menu-num { color: var(--accent); }
     padding-top: 14px;
   }
 }
+
+/* Filters: stacked on the right edge of the viewer. */
+.filters {
+  position: fixed; right: 24px; top: 50%; transform: translateY(-50%);
+  display: flex; flex-direction: column; align-items: flex-end; gap: 6px; z-index: 20;
+}
+.filter {
+  background: none; border: none; padding: 4px 0; cursor: pointer;
+  font: inherit; font-size: 13px; color: var(--ink); opacity: 0.45;
+  transition: opacity 0.3s var(--soft);
+}
+.filter:hover, .filter.is-on { opacity: 1; }
+.filter.is-on { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 639px) {
+  .filters { top: auto; bottom: 64px; right: 16px; transform: none; }
+}

@@ -26,64 +26,67 @@
 // "src" must point to an image in the images/ folder.
 // "title" contains the caption (filename after Value(number))
 const PHOTOS = [
-  { src: "images/web/Value(61)Chasing,2026.webp?v=d1ef5f07", title: "Chasing,2026", ar: 0.6667 },
-  { src: "images/web/Value(60)Freddie Taylor for Chatchai Chaitrakulthong, 2026.webp?v=815f4cfd", title: "Freddie Taylor for Chatchai Chaitrakulthong, 2026", ar: 0.7505 },
-  { src: "images/web/Value(59)Revamp Magazine Cover.webp?v=c2f39468", title: "Revamp Magazine Cover", ar: 0.7500 },
-  { src: "images/web/Value(56)Chasing, 2026.webp?v=71b53fd5", title: "Chasing, 2026", ar: 0.7325 },
-  { src: "images/web/Value(55)Boko Yout at the Scala.webp?v=cab12643", title: "Boko Yout at the Scala", ar: 0.6668 },
-  { src: "images/web/Value(54)Audio, Fijolla, 2026.webp?v=732a716b", title: "Audio, Fijolla, 2026", ar: 0.7500 },
-  { src: "images/web/Value(53)Manon Servage, 2026.webp?v=70380b1a", title: "Manon Servage, 2026", ar: 0.7150 },
-  { src: "images/web/Value(52)Boko Yout at the Scala.webp?v=3ece156f", title: "Boko Yout at the Scala", ar: 0.6671 },
-  { src: "images/web/Value(51)August Amenoff for ADOLF MALDONADO.webp?v=a8640c56", title: "August Amenoff for ADOLF MALDONADO", ar: 0.6671 },
-  { src: "images/web/Value(50)Flowers.webp?v=9cc2311f", title: "Flowers", ar: 0.5692 },
-  { src: "images/web/Value(49)Iris, 02.webp?v=bbd407cb", title: "Iris, 02", ar: 0.7325 },
-  { src: "images/web/Value(48)Boko Yout at the Scala.webp?v=3ea4750e", title: "Boko Yout at the Scala", ar: 1.4991 },
-  { src: "images/web/Value(47)Manon Servage for Volume, 2026.webp?v=9b372a8a", title: "Manon Servage for Volume, 2026", ar: 0.7550 },
-  { src: "images/web/Value(46)Freddie Taylor for Chatchai Chaitrakulthong, 2026.webp?v=7c0fcd54", title: "Freddie Taylor for Chatchai Chaitrakulthong, 2026", ar: 0.7502 },
-  { src: "images/web/Value(45)Chasing, 2026.webp?v=73ec6377", title: "Chasing, 2026", ar: 0.6667 },
-  { src: "images/web/Value(44)Freddie Taylor for Chatchai Chaitrakulthong, 2026.webp?v=676c42a3", title: "Freddie Taylor for Chatchai Chaitrakulthong, 2026", ar: 0.7500 },
-  { src: "images/web/Value(42)C.Protocol.webp?v=a4545517", title: "C.Protocol", ar: 0.7096 },
-  { src: "images/web/Value(41)Colour Series, 2026.webp?v=21f9630c", title: "Colour Series, 2026", ar: 0.7500 },
-  { src: "images/web/Value(40)Chasing, 2026.webp?v=62480716", title: "Chasing, 2026", ar: 0.6667 },
-  { src: "images/web/Value(39)Fuzzycat Organ Quartet.webp?v=9eed80ea", title: "Fuzzycat Organ Quartet", ar: 0.6671 },
-  { src: "images/web/Value(38)ADOLF MALDONADO.webp?v=0f416a31", title: "ADOLF MALDONADO", ar: 0.6668 },
-  { src: "images/web/Value(37)Chatchai.C.webp?v=7414cda7", title: "Chatchai.C", ar: 0.6671 },
-  { src: "images/web/Value(36)Freddie Taylor for Chatchai Chaitrakulthong, 2026.webp?v=62953417", title: "Freddie Taylor for Chatchai Chaitrakulthong, 2026", ar: 0.7504 },
-  { src: "images/web/Value(35)Boko Yout at the Scala.webp?v=ce80dbdc", title: "Boko Yout at the Scala", ar: 0.6671 },
-  { src: "images/web/Value(34)Manon Servage for Volume, 2026.webp?v=dd847a74", title: "Manon Servage for Volume, 2026", ar: 0.6821 },
-  { src: "images/web/Value(33)Freddie Taylor for Chatchai Chaitrakulthong, 2026.webp?v=925c9687", title: "Freddie Taylor for Chatchai Chaitrakulthong, 2026", ar: 0.7546 },
-  { src: "images/web/Value(32)Freddie Taylor for Chatchai Chaitrakulthong, 2026.webp?v=3a17748a", title: "Freddie Taylor for Chatchai Chaitrakulthong, 2026", ar: 0.7546 },
-  { src: "images/web/Value(31)Boko Yout at the Scala.webp?v=fb3d1baf", title: "Boko Yout at the Scala", ar: 0.6671 },
-  { src: "images/web/Value(30)Manon Servage, 2026.webp?v=4aa3ed13", title: "Manon Servage, 2026", ar: 0.6833 },
-  { src: "images/web/Value(29)Jun Kong for Chatchai.C.webp?v=e6b3e011", title: "Jun Kong for Chatchai.C", ar: 0.7792 },
-  { src: "images/web/Value(28)Milan Here, 2026.webp?v=7585733d", title: "Milan Here, 2026", ar: 0.6937 },
-  { src: "images/web/Value(27)Boko Yout for Pohoda, 2026.webp?v=16fb2828", title: "Boko Yout for Pohoda, 2026", ar: 0.6667 },
-  { src: "images/web/Value(26)Boko Yout at the Scala.webp?v=4622122f", title: "Boko Yout at the Scala", ar: 0.6671 },
-  { src: "images/web/Value(25)C.Protocol.webp?v=f18c319c", title: "C.Protocol", ar: 0.7875 },
-  { src: "images/web/Value(24)Samuel Richards for ADOLF MALDONADO.webp?v=304d7484", title: "Samuel Richards for ADOLF MALDONADO", ar: 0.6668 },
-  { src: "images/web/Value(23)Boko Yout for Pohoda, 2026.webp?v=76d243a1", title: "Boko Yout for Pohoda, 2026", ar: 0.6667 },
-  { src: "images/web/Value(22)Boko Yout at the Scala.webp?v=9fa271f3", title: "Boko Yout at the Scala", ar: 0.6671 },
-  { src: "images/web/Value(21)Milan Here, 2026.webp?v=44167591", title: "Milan Here, 2026", ar: 0.6971 },
-  { src: "images/web/Value(20)Manon Servage, 2026.webp?v=ddbd9645", title: "Manon Servage, 2026", ar: 0.6667 },
-  { src: "images/web/Value(19)Shai Fassom for Chatchai.C.webp?v=436dad3b", title: "Shai Fassom for Chatchai.C", ar: 0.6673 },
-  { src: "images/web/Value(18)Boko Yout at the Scala.webp?v=ddae656b", title: "Boko Yout at the Scala", ar: 0.6671 },
-  { src: "images/web/Value(17)Manon Servage, 2026.webp?v=3ddd0ec0", title: "Manon Servage, 2026", ar: 0.7104 },
-  { src: "images/web/Value(16)Denu Denudes for Cover, 2025.webp?v=c7026b0a", title: "Denu Denudes for Cover, 2025", ar: 0.7458 },
-  { src: "images/web/Value(15)Denu Denudes for Volume, 2025.webp?v=d68f5ce2", title: "Denu Denudes for Volume, 2025", ar: 0.7348 },
-  { src: "images/web/Value(14)Fuzzycat Organ Quartet.webp?v=b7fd2340", title: "Fuzzycat Organ Quartet", ar: 0.9062 },
-  { src: "images/web/Value(13)Cover, 2025.webp?v=d0764c01", title: "Cover, 2025", ar: 0.7471 },
-  { src: "images/web/Value(12)Mishko for Volume, 2026.webp?v=5d771d98", title: "Mishko for Volume, 2026", ar: 0.7358 },
-  { src: "images/web/Value(11)O, 2025.webp?v=6962c783", title: "O, 2025", ar: 0.6350 },
-  { src: "images/web/Value(10)Unbearable Lightness, 2025.webp?v=12c1a673", title: "Unbearable Lightness, 2025", ar: 0.7348 },
-  { src: "images/web/Value(9)Boko Yout at the Scala.webp?v=983fbae7", title: "Boko Yout at the Scala", ar: 1.3209 },
-  { src: "images/web/Value(8)Shout, 2025.webp?v=4a5e94bd", title: "Shout, 2025", ar: 0.6658 },
-  { src: "images/web/Value(7)Morphed Series, 2024.webp?v=63ba2ff8", title: "Morphed Series, 2024", ar: 0.6667 },
-  { src: "images/web/Value(6)Iris.webp?v=e0164d93", title: "Iris", ar: 0.6671 },
-  { src: "images/web/Value(5)Boko Yout at the Scala.webp?v=e6ce6511", title: "Boko Yout at the Scala", ar: 0.6671 },
-  { src: "images/web/Value(4)Block, 2024.webp?v=db09423f", title: "Block, 2024", ar: 0.7348 },
-  { src: "images/web/Value(3)Fur Legs, 2025.webp?v=b8e2ec1d", title: "Fur Legs, 2025", ar: 0.7471 },
-  { src: "images/web/Value(2)Boot, 2024.webp?v=d20a9ffe", title: "Boot, 2024", ar: 0.7471 },
-  { src: "images/web/Value(1)Boko Yout at the Scala.webp?v=0bca35b3", title: "Boko Yout at the Scala", ar: 1.4634 },
+  { src: "images/web/Value(61)Chasing,2026.webp?v=d1ef5f07", title: "Chasing,2026", ar: 0.6667, cat: "fashion" },
+  { src: "images/web/Value(60)Freddie Taylor for Chatchai Chaitrakulthong, 2026.webp?v=815f4cfd", title: "Freddie Taylor for Chatchai Chaitrakulthong, 2026", ar: 0.7505, cat: "fashion" },
+  { src: "images/web/Value(59)Revamp Magazine Cover.webp?v=c2f39468", title: "Revamp Magazine Cover", ar: 0.7500, cat: "fashion" },
+  { src: "images/web/Value(58)Chasing, 2026.webp?v=71b53fd5", title: "Chasing, 2026", ar: 0.7325, cat: "fashion" },
+  { src: "images/web/Value(57)Boko Yout at the Scala.webp?v=cab12643", title: "Boko Yout at the Scala", ar: 0.6668, cat: "music" },
+  { src: "images/web/Value(56)Audio, Fijolla, 2026.webp?v=732a716b", title: "Audio, Fijolla, 2026", ar: 0.7500, cat: "fashion" },
+  { src: "images/web/Value(55)Manon Servage, 2026.webp?v=70380b1a", title: "Manon Servage, 2026", ar: 0.7150, cat: "fashion" },
+  { src: "images/web/Value(54)Boko Yout at the Scala.webp?v=3ece156f", title: "Boko Yout at the Scala", ar: 0.6671, cat: "music" },
+  { src: "images/web/Value(53)August Amenoff for ADOLF MALDONADO.webp?v=a8640c56", title: "August Amenoff for ADOLF MALDONADO", ar: 0.6671, cat: "fashion" },
+  { src: "images/web/Value(52)Flowers.webp?v=9cc2311f", title: "Flowers", ar: 0.5692, cat: "fashion" },
+  { src: "images/web/Value(51)Iris, 02.webp?v=bbd407cb", title: "Iris, 02", ar: 0.7325, cat: "fashion" },
+  { src: "images/web/Value(50)Boko Yout at the Scala.webp?v=3ea4750e", title: "Boko Yout at the Scala", ar: 1.4991, cat: "music" },
+  { src: "images/web/Value(49)Manon Servage for Volume, 2026.webp?v=9b372a8a", title: "Manon Servage for Volume, 2026", ar: 0.7550, cat: "fashion" },
+  { src: "images/web/Value(48)Freddie Taylor for Chatchai Chaitrakulthong, 2026.webp?v=7c0fcd54", title: "Freddie Taylor for Chatchai Chaitrakulthong, 2026", ar: 0.7502, cat: "fashion" },
+  { src: "images/web/Value(47)Boko Yout for Pohoda, 2026.webp?v=02dd3076", title: "Boko Yout for Pohoda, 2026", ar: 1.3333, cat: "music" },
+  { src: "images/web/Value(46)Chasing, 2026.webp?v=73ec6377", title: "Chasing, 2026", ar: 0.6667, cat: "fashion" },
+  { src: "images/web/Value(45)Freddie Taylor for Chatchai Chaitrakulthong, 2026.webp?v=676c42a3", title: "Freddie Taylor for Chatchai Chaitrakulthong, 2026", ar: 0.7500, cat: "fashion" },
+  { src: "images/web/Value(44)C.Protocol.webp?v=a4545517", title: "C.Protocol", ar: 0.7096, cat: "fashion" },
+  { src: "images/web/Value(43)Colour Series, 2026.webp?v=21f9630c", title: "Colour Series, 2026", ar: 0.7500, cat: "fashion" },
+  { src: "images/web/Value(42)Chasing, 2026.webp?v=62480716", title: "Chasing, 2026", ar: 0.6667, cat: "fashion" },
+  { src: "images/web/Value(41)Fuzzycat Organ Quartet.webp?v=9eed80ea", title: "Fuzzycat Organ Quartet", ar: 0.6671, cat: "music" },
+  { src: "images/web/Value(40)ADOLF MALDONADO.webp?v=0f416a31", title: "ADOLF MALDONADO", ar: 0.6668, cat: "fashion" },
+  { src: "images/web/Value(39)Chatchai.C.webp?v=7414cda7", title: "Chatchai.C", ar: 0.6671, cat: "fashion" },
+  { src: "images/web/Value(38)Freddie Taylor for Chatchai Chaitrakulthong, 2026.webp?v=62953417", title: "Freddie Taylor for Chatchai Chaitrakulthong, 2026", ar: 0.7504, cat: "fashion" },
+  { src: "images/web/Value(37)Boko Yout at the Scala.webp?v=ce80dbdc", title: "Boko Yout at the Scala", ar: 0.6671, cat: "music" },
+  { src: "images/web/Value(36)Manon Servage for Volume, 2026.webp?v=dd847a74", title: "Manon Servage for Volume, 2026", ar: 0.6821, cat: "fashion" },
+  { src: "images/web/Value(35)Freddie Taylor for Chatchai Chaitrakulthong, 2026.webp?v=925c9687", title: "Freddie Taylor for Chatchai Chaitrakulthong, 2026", ar: 0.7546, cat: "fashion" },
+  { src: "images/web/Value(34)Freddie Taylor for Chatchai Chaitrakulthong, 2026.webp?v=3a17748a", title: "Freddie Taylor for Chatchai Chaitrakulthong, 2026", ar: 0.7546, cat: "fashion" },
+  { src: "images/web/Value(33)Boko Yout at the Scala.webp?v=fb3d1baf", title: "Boko Yout at the Scala", ar: 0.6671, cat: "music" },
+  { src: "images/web/Value(32)Manon Servage, 2026.webp?v=4aa3ed13", title: "Manon Servage, 2026", ar: 0.6833, cat: "fashion" },
+  { src: "images/web/Value(31)Fuchal.webp?v=1746925c", title: "Fuchal", ar: 1.5000, cat: "landscape" },
+  { src: "images/web/Value(30)Jun Kong for Chatchai.C.webp?v=e6b3e011", title: "Jun Kong for Chatchai.C", ar: 0.7792, cat: "fashion" },
+  { src: "images/web/Value(29)Milan Here, 2026.webp?v=7585733d", title: "Milan Here, 2026", ar: 0.6937, cat: "fashion" },
+  { src: "images/web/Value(28)Boko Yout for Pohoda, 2026.webp?v=16fb2828", title: "Boko Yout for Pohoda, 2026", ar: 0.6667, cat: "fashion" },
+  { src: "images/web/Value(27)Boko Yout at the Scala.webp?v=4622122f", title: "Boko Yout at the Scala", ar: 0.6671, cat: "music" },
+  { src: "images/web/Value(26)C.Protocol.webp?v=f18c319c", title: "C.Protocol", ar: 0.7875, cat: "fashion" },
+  { src: "images/web/Value(25)Samuel Richards for ADOLF MALDONADO.webp?v=304d7484", title: "Samuel Richards for ADOLF MALDONADO", ar: 0.6668, cat: "fashion" },
+  { src: "images/web/Value(24)Boko Yout for Pohoda, 2026.webp?v=76d243a1", title: "Boko Yout for Pohoda, 2026", ar: 0.6667, cat: "music" },
+  { src: "images/web/Value(23)Boko Yout at the Scala.webp?v=9fa271f3", title: "Boko Yout at the Scala", ar: 0.6671, cat: "music" },
+  { src: "images/web/Value(22)Milan Here, 2026.webp?v=44167591", title: "Milan Here, 2026", ar: 0.6971, cat: "fashion" },
+  { src: "images/web/Value(21)Manon Servage, 2026.webp?v=ddbd9645", title: "Manon Servage, 2026", ar: 0.6667, cat: "fashion" },
+  { src: "images/web/Value(20)Shai Fassom for Chatchai.C.webp?v=436dad3b", title: "Shai Fassom for Chatchai.C", ar: 0.6673, cat: "fashion" },
+  { src: "images/web/Value(19)Boko Yout at the Scala.webp?v=ddae656b", title: "Boko Yout at the Scala", ar: 0.6671, cat: "music" },
+  { src: "images/web/Value(18)Manon Servage, 2026.webp?v=3ddd0ec0", title: "Manon Servage, 2026", ar: 0.7104, cat: "fashion" },
+  { src: "images/web/Value(17)Denu Denudes for Cover, 2025.webp?v=c7026b0a", title: "Denu Denudes for Cover, 2025", ar: 0.7458, cat: "fashion" },
+  { src: "images/web/Value(16)Denu Denudes for Volume, 2025.webp?v=d68f5ce2", title: "Denu Denudes for Volume, 2025", ar: 0.7348, cat: "fashion" },
+  { src: "images/web/Value(15)Shore.webp?v=21f0b1b6", title: "Shore", ar: 0.6667, cat: "landscape" },
+  { src: "images/web/Value(14)Fuzzycat Organ Quartet.webp?v=b7fd2340", title: "Fuzzycat Organ Quartet", ar: 0.9062, cat: "music" },
+  { src: "images/web/Value(13)Cover, 2025.webp?v=d0764c01", title: "Cover, 2025", ar: 0.7471, cat: "fashion" },
+  { src: "images/web/Value(12)Mishko for Volume, 2026.webp?v=5d771d98", title: "Mishko for Volume, 2026", ar: 0.7358, cat: "fashion" },
+  { src: "images/web/Value(11)O, 2025.webp?v=6962c783", title: "O, 2025", ar: 0.6350, cat: "landscape" },
+  { src: "images/web/Value(10)Unbearable Lightness, 2025.webp?v=12c1a673", title: "Unbearable Lightness, 2025", ar: 0.7348, cat: "fashion" },
+  { src: "images/web/Value(9)Boko Yout at the Scala.webp?v=983fbae7", title: "Boko Yout at the Scala", ar: 1.3209, cat: "music" },
+  { src: "images/web/Value(8)Shout, 2025.webp?v=4a5e94bd", title: "Shout, 2025", ar: 0.6658, cat: "fashion" },
+  { src: "images/web/Value(7)Morphed Series, 2024.webp?v=63ba2ff8", title: "Morphed Series, 2024", ar: 0.6667, cat: "fashion" },
+  { src: "images/web/Value(6)Iris.webp?v=e0164d93", title: "Iris", ar: 0.6671, cat: "fashion" },
+  { src: "images/web/Value(5)Boko Yout at the Scala.webp?v=e6ce6511", title: "Boko Yout at the Scala", ar: 0.6671, cat: "music" },
+  { src: "images/web/Value(4)Block, 2024.webp?v=db09423f", title: "Block, 2024", ar: 0.7348, cat: "fashion" },
+  { src: "images/web/Value(3)Fur Legs, 2025.webp?v=b8e2ec1d", title: "Fur Legs, 2025", ar: 0.7471, cat: "fashion" },
+  { src: "images/web/Value(2)Boot, 2024.webp?v=d20a9ffe", title: "Boot, 2024", ar: 0.7471, cat: "fashion" },
+  { src: "images/web/Value(1)Boko Yout at the Scala.webp?v=0bca35b3", title: "Boko Yout at the Scala", ar: 1.4634, cat: "music" },
 ];
 
 // Order always follows the Value(n) number in the filename, highest first.
@@ -246,6 +249,10 @@ PHOTOS.sort((a, b) => {
   const nextBtn = document.getElementById("nextBtn");
 
   let index = 0;
+  // The filter on the right: browsing skips photos outside it.
+  let filter = "all";
+  const inFilter = (p) => filter === "all" || p.cat === filter;
+  const shown = () => PHOTOS.filter(inFilter);
 
   // Keep neighbouring photos in the browser cache so navigation is instant.
   // Referenced by the map so the fetches are not garbage collected mid-flight.
@@ -284,6 +291,7 @@ PHOTOS.sort((a, b) => {
     // Read the direction before the wrap, so stepping off either end
     // still travels the way you asked rather than snapping back.
     const dir = i > index ? 1 : i < index ? -1 : 0;
+    for (let k = 0; k < PHOTOS.length && !inFilter(PHOTOS[(i + PHOTOS.length) % PHOTOS.length]); k++) i += dir || 1;
     index = (i + PHOTOS.length) % PHOTOS.length;
     const photo = PHOTOS[index];
     mark();
@@ -300,7 +308,8 @@ PHOTOS.sort((a, b) => {
 
     caption.textContent = [photo.title, photo.detail].filter(Boolean).join(", ");
     if (countNow) {
-      countNow.textContent = String(index + 1).padStart(2, "0");
+      countNow.textContent = String(shown().indexOf(photo) + 1).padStart(2, "0");
+      if (countTotal) countTotal.textContent = shown().length;
       if (dir) {
         countNow.classList.remove("rolling");
         void countNow.offsetWidth; // restart rather than ignore
@@ -316,6 +325,20 @@ PHOTOS.sort((a, b) => {
   }
 
   img.addEventListener("load", () => img.classList.add("is-loaded"));
+
+  document.querySelectorAll(".filters .filter").forEach((b, _, all) => {
+    b.addEventListener("click", () => {
+      filter = b.dataset.cat;
+      all.forEach((o) => {
+        o.classList.toggle("is-on", o === b);
+        o.setAttribute("aria-pressed", o === b ? "true" : "false");
+      });
+      // Open the first photo of the set, stepping forward into it.
+      const first = PHOTOS.findIndex(inFilter);
+      if (first !== index) { index = first - 1; show(first); }
+      else show(first);
+    });
+  });
 
   prevBtn.addEventListener("click", () => show(index - 1));
   nextBtn.addEventListener("click", () => show(index + 1));
