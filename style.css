@@ -1522,10 +1522,10 @@ a.menu-row:focus-visible .menu-num { color: var(--accent); }
   }
 }
 
-/* Filters: stacked on the right edge of the viewer. */
+/* Filters: stacked on the left edge of the viewer. */
 .filters {
-  position: fixed; right: 24px; top: 50%; transform: translateY(-50%);
-  display: flex; flex-direction: column; align-items: flex-end; gap: 6px; z-index: 20;
+  position: fixed; left: 24px; top: 50%; transform: translateY(-50%);
+  display: flex; flex-direction: column; align-items: flex-start; gap: 6px; z-index: 20;
 }
 .filter {
   background: none; border: none; padding: 4px 0; cursor: pointer;
@@ -1535,5 +1535,5 @@ a.menu-row:focus-visible .menu-num { color: var(--accent); }
 .filter:hover, .filter.is-on { opacity: 1; }
 .filter.is-on { text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 639px) {
-  .filters { top: auto; bottom: 64px; right: 16px; transform: none; }
+  .filters { top: auto; bottom: 64px; left: 16px; transform: none; }
 }

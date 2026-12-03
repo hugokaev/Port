@@ -252,7 +252,14 @@ PHOTOS.sort((a, b) => {
   // The filter on the right: browsing skips photos outside it.
   let filter = "all";
   const inFilter = (p) => filter === "all" || p.cat === filter;
-  const shown = () => PHOTOS.filter(inFilter);
+  // The order a filter browses in. Fashion opens on its second photo, so
+  // its first two swap places.
+  const shown = () => {
+    const seq = PHOTOS.filter(inFilter);
+    if (filter === "fashion" && seq.length > 1) [seq[0], seq[1]] = [seq[1], seq[0]];
+    return seq;
+  };
+  let jumping = false;
 
   // Keep neighbouring photos in the browser cache so navigation is instant.
   // Referenced by the map so the fetches are not garbage collected mid-flight.
@@ -291,7 +298,12 @@ PHOTOS.sort((a, b) => {
     // Read the direction before the wrap, so stepping off either end
     // still travels the way you asked rather than snapping back.
     const dir = i > index ? 1 : i < index ? -1 : 0;
-    for (let k = 0; k < PHOTOS.length && !inFilter(PHOTOS[(i + PHOTOS.length) % PHOTOS.length]); k++) i += dir || 1;
+    if (filter !== "all" && !jumping && dir) {
+      // Step through the filter's own order rather than the full set.
+      const seq = shown();
+      const at = seq.indexOf(PHOTOS[index]);
+      i = PHOTOS.indexOf(seq[(at + dir + seq.length) % seq.length]);
+    }
     index = (i + PHOTOS.length) % PHOTOS.length;
     const photo = PHOTOS[index];
     mark();
@@ -334,9 +346,11 @@ PHOTOS.sort((a, b) => {
         o.setAttribute("aria-pressed", o === b ? "true" : "false");
       });
       // Open the first photo of the set, stepping forward into it.
-      const first = PHOTOS.findIndex(inFilter);
+      const first = PHOTOS.indexOf(shown()[0]);
+      jumping = true;
       if (first !== index) { index = first - 1; show(first); }
       else show(first);
+      jumping = false;
     });
   });
 
