@@ -197,7 +197,9 @@ a {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 28px;
+  /* No gap: the arrow columns carry their own breathing room now, and a
+     gap on top of it would push them away from the photograph. */
+  gap: 0;
   position: relative;
   /* No vertical padding: the photo is meant to run level with the bar's
      text, so it centres against the window rather than against the space
@@ -382,20 +384,52 @@ a {
   background: none;
   border: none;
   cursor: pointer;
-  font-size: 52px;
-  line-height: 1;
   color: var(--ink);
-  padding: 12px 10px;
+  padding: 0;
   /* In the flex row beside the photo, so they track its edge at any
      width instead of sitting out at the window edge. */
   flex: none;
+  /* The arrow is a thin stroke, and it used to be the entire target: a
+     box 37px across that you had to aim at, halfway down the window.
+     The button is now the whole column beside the photograph, so
+     anywhere down that side steps the slideshow. The glyph stays where
+     it was, because the gap it used to sit after is now the width of
+     the column it sits in the middle of. */
+  align-self: stretch;
+  width: clamp(76px, 7vw, 112px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   transition: color 0.3s var(--soft), border-color 0.3s var(--soft),
               opacity 0.3s var(--soft);
   opacity: 0.7;
 }
 
+.nav-mark {
+  display: block;
+  font-size: 52px;
+  line-height: 1;
+  /* Leans the way it is about to take you, so a column of empty space
+     still answers the pointer. */
+  transition: transform 0.3s var(--soft);
+}
+
 .nav-arrow:hover {
   opacity: 1;
+}
+
+.nav-prev:hover .nav-mark { transform: translateX(-4px); }
+.nav-next:hover .nav-mark { transform: translateX(4px); }
+
+/* A ring round the whole column would be a rectangle the height of the
+   window, so it goes round the glyph instead. */
+.nav-arrow:focus-visible {
+  outline: none;
+}
+
+.nav-arrow:focus-visible .nav-mark {
+  outline: 2px solid var(--accent);
+  outline-offset: 6px;
 }
 
 /* ---------- gallery page ---------- */

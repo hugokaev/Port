@@ -73,10 +73,15 @@
     host.style.cssText =
       "position:fixed;inset:0;display:flex;flex-direction:column;" +
       "visibility:hidden;pointer-events:none;z-index:-1";
+    // The arrows are in here because they take real width out of the row
+    // on the page being measured. Left out, the probe thinks the photo
+    // has the whole window and a narrow window lands the flight wide.
     host.innerHTML =
       '<main class="gallery">' +
+      '<button class="nav-arrow nav-prev"><span class="nav-mark">‹</span></button>' +
       '<figure class="gallery-figure"><img alt=""><figcaption class="gallery-caption">' +
-      '<span>' + (caption || "") + '</span></figcaption></figure></main>';
+      '<span>' + (caption || "") + '</span></figcaption></figure>' +
+      '<button class="nav-arrow nav-next"><span class="nav-mark">›</span></button></main>';
     document.body.appendChild(host);
 
     const probe = host.querySelector("img");
