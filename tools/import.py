@@ -1,17 +1,26 @@
 #!/usr/bin/env python3
 """Bring photos dropped in images/upload/ into the site.
 
-The filename is the caption. Each photo becomes a full-resolution master
-in images/, a 2400px copy in images/web/ that the pages actually load,
-and a 400px thumbnail in images/thumb/ for the grid. The PHOTOS list in
-script.js is then regenerated from what is on disk.
+Each photo gets a six-character code and keeps its caption:
+
+    images/(a7f3k2)Shore, 2026.webp
+
+The code only tells two photographs apart, which matters because several
+share a caption. It says nothing about where the photo sits. The gallery
+order is the order of the PHOTOS list in script.js and nothing else, so
+moving a photograph means moving one line, not renaming files.
+
+The filename after the code is the caption. Each photo becomes a
+full-resolution master in images/, a 2400px copy in images/web/ that the
+pages load, and a 1000px thumbnail in images/thumb/ for the grid. The
+PHOTOS list is then rebuilt from what is on disk, in the order it
+already had.
 
     python3 tools/import.py                      # newest photo goes first
-    python3 tools/import.py --value 49           # or place it explicitly
-    python3 tools/import.py --slot 3             # or by position in the gallery
-    python3 tools/import.py --replace 49 --file Replace.png
+    python3 tools/import.py --slot 7             # or at a chosen position
+    python3 tools/import.py --replace a7f3k2 --file Replace.png
                                                  # swap one photo's picture,
-                                                 # keeping its value and caption
+                                                 # keeping its code and caption
 
 Needs Pillow with WebP support.
 """
@@ -21,6 +30,7 @@ import json
 import hashlib
 import os
 import re
+import secrets
 import sys
 
 try:
@@ -35,8 +45,17 @@ WEB = os.path.join(MASTERS, "web")
 THUMB = os.path.join(MASTERS, "thumb")
 SCRIPT = os.path.join(ROOT, "script.js")
 # Which filter each photo belongs to (fashion, music, landscape), keyed by
-# its Value(n) filename. Photos missing from it show only under All.
+# its code rather than its filename, so rewording a caption does not drop
+# the photo out of its filter. Photos missing from it show only under All.
 CATEGORIES = os.path.join(ROOT, "tools", "categories.json")
+
+CODE = re.compile(r"^\((\w{6})\)(.+)\.webp$")
+CODE_CHARS = "abcdefghijklmnopqrstuvwxyz0123456789"
+SOURCES = {".png", ".jpg", ".jpeg", ".webp", ".tif", ".tiff", ".bmp", ".gif"}
+
+WEB_MAX, WEB_Q = 2400, 82
+THUMB_MAX, THUMB_Q = 1000, 74   # the sheet draws them ~440px wide
+MASTER_Q = 90
 
 
 def load_categories():
@@ -51,73 +70,39 @@ def save_categories(cats):
         json.dump(dict(sorted(cats.items())), fh, indent=2)
         fh.write("\n")
 
-VALUE = re.compile(r"Value\((\d+)\)(.+)\.webp$")
-SOURCES = {".png", ".jpg", ".jpeg", ".webp", ".tif", ".tiff", ".bmp", ".gif"}
-
-WEB_MAX, WEB_Q = 2400, 82
-THUMB_MAX, THUMB_Q = 1000, 74   # the sheet draws them ~440px wide
-MASTER_Q = 90
-
 
 def masters():
+    """Every photo on disk as (code, filename, caption), unordered."""
     out = []
     for f in os.listdir(MASTERS):
-        m = VALUE.match(f)
+        m = CODE.match(f)
         if m:
-            out.append((int(m.group(1)), f, m.group(2)))
-    return sorted(out, key=lambda x: -x[0])
+            out.append((m.group(1), f, m.group(2)))
+    return out
 
 
-def pick_value(existing, args):
-    used = {v for v, _, _ in existing}
-    if args.value is not None:
-        if args.value in used:
-            sys.exit("Value %d is already taken." % args.value)
-        return args.value
-
-    if args.slot is not None:
-        # Land between the photos either side of the requested position.
-        vals = [v for v, _, _ in existing]
-        slot = max(1, min(args.slot, len(vals) + 1))
-        upper = vals[slot - 2] if slot >= 2 else None
-        lower = vals[slot - 1] if slot - 1 < len(vals) else None
-        if upper is None:
-            return vals[0] + 1
-        if lower is None:
-            return max(1, upper - 1)
-        gap = [n for n in range(lower + 1, upper) if n not in used]
-        if not gap:
-            sys.exit(
-                "No free value between %d and %d — renumber a neighbour first."
-                % (lower, upper)
-            )
-        return gap[len(gap) // 2]
-
-    return (max(used) + 1) if used else 1
+def new_code(taken):
+    while True:
+        code = "".join(secrets.choice(CODE_CHARS) for _ in range(6))
+        if code not in taken:
+            return code
 
 
-UPLOAD_VALUE = re.compile(r"^\s*[Vv]alue\((\d+)\)\s*(.*)$")
+def current_order():
+    """The codes in script.js, in the order the gallery shows them."""
+    source = open(SCRIPT).read()
+    block = re.search(r"const PHOTOS = \[.*?\n\];", source, re.S)
+    return re.findall(r'src: "images/web/\((\w{6})\)', block.group(0) if block else "")
 
 
-def split_name(path):
-    """Caption from the filename, plus a value if it names one.
-
-    Dropping a file in as "Value(40)Some Caption.png" is the natural way
-    to ask for a position, so honour it rather than treating the prefix
-    as part of the caption.
-    """
-    stem = os.path.splitext(os.path.basename(path))[0].strip()
-    m = UPLOAD_VALUE.match(stem)
-    if m:
-        return m.group(2).strip(), int(m.group(1))
-    return stem, None
-
-
-def derive(path, value):
-    caption, _ = split_name(path)
-    if not caption:
-        sys.exit("Cannot read a caption from %r" % path)
-    return "Value(%d)%s.webp" % (value, caption), caption
+def caption_of(path):
+    caption = os.path.splitext(os.path.basename(path))[0].strip()
+    # A file dropped in still carrying a code, or a Value(n) from the old
+    # scheme that the upload folder is still full of, keeps its caption
+    # only. Otherwise the prefix would be read as part of the caption and
+    # printed under the photograph.
+    m = re.match(r"^(?:\(\w{6}\)|[Vv]alue\s*\(\d+\))\s*(.*)$", caption)
+    return (m.group(1).strip() if m else caption)
 
 
 def load(path):
@@ -145,10 +130,28 @@ def write_sizes(src_img, name):
     return master
 
 
-def regenerate_photo_list():
-    lines = ["const PHOTOS = ["]
+def regenerate_photo_list(added=None, slot=None):
+    """Rewrite the PHOTOS list, keeping the order it already has.
+
+    The list is the order, so this reads the order back out of script.js
+    before touching it. Photos already there stay where they are, new
+    ones go in at `slot` (1 = first, the default), and an entry whose
+    file has gone is dropped.
+    """
+    on_disk = {code: (name, caption) for code, name, caption in masters()}
+    order = [c for c in current_order() if c in on_disk]
+
+    fresh = [c for c in (added or []) if c not in order]
+    # Anything that appeared on disk without coming through this run goes
+    # on the end rather than vanishing from the page.
+    fresh += [c for c in on_disk if c not in order and c not in fresh]
+    at = len(order) if slot is None else max(0, min(slot - 1, len(order)))
+    order[at:at] = fresh
+
     cats = load_categories()
-    for value, name, caption in masters():
+    lines = ["const PHOTOS = ["]
+    for code in order:
+        name, caption = on_disk[code]
         path = os.path.join(WEB, name)
         w, h = Image.open(path).size
         # Tag each photo with a hash of its own bytes. Replacing a picture
@@ -156,7 +159,7 @@ def regenerate_photo_list():
         # go on serving the old one from cache.
         with open(path, "rb") as fh:
             tag = hashlib.md5(fh.read()).hexdigest()[:8]
-        cat = ', cat: "%s"' % cats[name] if name in cats else ""
+        cat = ', cat: "%s"' % cats[code] if code in cats else ""
         lines.append(
             '  { src: "images/web/%s?v=%s", title: "%s", ar: %.4f%s },'
             % (name, tag, caption, w / h, cat)
@@ -166,16 +169,16 @@ def regenerate_photo_list():
     source = open(SCRIPT).read()
     updated = re.sub(r"const PHOTOS = \[.*?\n\];", "\n".join(lines), source, flags=re.S)
     open(SCRIPT, "w").write(updated)
-    return len(lines) - 2
+    return len(order)
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--value", type=int, help="exact Value(n) to assign")
     ap.add_argument("--slot", type=int, help="position in the gallery, 1 = first")
-    ap.add_argument("--replace", type=int, metavar="VALUE",
-                    help="swap this photo's picture, keeping its value and caption")
+    ap.add_argument("--replace", metavar="CODE",
+                    help="swap this photo's picture, keeping its code and caption")
     ap.add_argument("--file", help="which upload to use (default: the only one)")
+    ap.add_argument("--cat", help="filter to file it under: fashion, music, landscape")
     # The master written here is lossy WebP, so the uploaded file may be
     # the only lossless copy. Removing it is opt-in.
     ap.add_argument("--remove", action="store_true", help="delete the upload once imported")
@@ -204,7 +207,7 @@ def main():
                      % ", ".join(pending))
         match = [m for m in masters() if m[0] == args.replace]
         if not match:
-            sys.exit("No photo has Value(%d)." % args.replace)
+            sys.exit("No photo has the code %r." % args.replace)
         _, name, caption = match[0]
 
         path = os.path.join(UPLOAD, pending[0])
@@ -225,27 +228,24 @@ def main():
         print("\nscript.js rebuilt: %d photos" % regenerate_photo_list())
         return
 
+    cats = load_categories()
+    added = []
     for upload in pending:
         path = os.path.join(UPLOAD, upload)
-        existing = masters()
+        caption = caption_of(path)
+        if not caption:
+            sys.exit("Cannot read a caption from %r" % upload)
 
-        # A value written into the filename wins, unless the command line
-        # asked for a specific placement instead.
-        _, named = split_name(path)
-        if named is not None and args.value is None and args.slot is None:
-            clash = [c for v, _, c in existing if v == named]
-            if clash:
-                sys.exit("%s asks for Value(%d), which %r already holds."
-                         % (upload, named, clash[0]))
-            value = named
-        else:
-            value = pick_value(existing, args)
-
-        name, caption = derive(path, value)
+        taken = {c for c, _, _ in masters()} | set(added)
+        code = new_code(taken)
+        name = "(%s)%s.webp" % (code, caption)
 
         img = load(path)
         before = os.path.getsize(path)
         write_sizes(img, name)
+        if args.cat:
+            cats[code] = args.cat
+        added.append(code)
 
         print("%s" % upload)
         print("  -> %s" % name)
@@ -255,18 +255,18 @@ def main():
         print("  web:     %.0f KB" % (os.path.getsize(os.path.join(WEB, name)) / 1024))
         print("  thumb:   %.0f KB" % (os.path.getsize(os.path.join(THUMB, name)) / 1024))
 
-        # Only the first photo of a batch can honour an explicit position;
-        # the rest stack above so a multi-file drop keeps its order.
-        args.value = None
-        args.slot = None
-
         if args.remove:
             os.remove(path)
 
-    total = regenerate_photo_list()
+    if args.cat:
+        save_categories(cats)
+
+    # A batch keeps the order it was listed in, stacked from the chosen slot.
+    total = regenerate_photo_list(added, args.slot if args.slot is not None else 1)
     print("\nscript.js rebuilt: %d photos" % total)
-    order = [str(v) for v, _, _ in masters()]
-    print("order: " + ", ".join(order))
+    where = current_order()
+    for code in added:
+        print("  (%s) is now number %d" % (code, where.index(code) + 1))
 
 
 if __name__ == "__main__":
